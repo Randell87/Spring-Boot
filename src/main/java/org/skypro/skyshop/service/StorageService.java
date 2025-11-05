@@ -15,7 +15,6 @@ public class StorageService {
     private final Map<UUID, Article> articles = new ConcurrentHashMap<>();
 
     public StorageService() {
-        // Инициализация через отдельный метод
         initTestData();
     }
 
