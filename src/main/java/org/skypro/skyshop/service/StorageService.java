@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.UUID;
 
 @Service
 public class StorageService {
@@ -19,23 +20,19 @@ public class StorageService {
     }
 
     private void initTestData() {
-        // Генерируем UUID один раз для каждого объекта
         UUID p1Id = UUID.randomUUID();
         UUID p2Id = UUID.randomUUID();
         UUID p3Id = UUID.randomUUID();
         UUID a1Id = UUID.randomUUID();
         UUID a2Id = UUID.randomUUID();
 
-        // Продукты
         Product p1 = new SimpleProduct(p1Id, "Хлеб", 45);
         Product p2 = new DiscountedProduct(p2Id, "Молоко", 120, 10);
         Product p3 = new FixPriceProduct(p3Id, "Батончик");
 
-        // Статьи
         Article a1 = new Article(a1Id, "Как испечь хлеб", "Возьмите муку, воду и дрожжи...");
         Article a2 = new Article(a2Id, "Польза молока", "Молоко содержит кальций и витамин D...");
 
-        // Добавляем в хранилища
         products.put(p1Id, p1);
         products.put(p2Id, p2);
         products.put(p3Id, p3);
@@ -52,7 +49,6 @@ public class StorageService {
         return new ArrayList<>(articles.values());
     }
 
-
     public void addProduct(Product product) {
         products.put(product.getId(), product);
     }
@@ -61,6 +57,9 @@ public class StorageService {
         articles.put(article.getId(), article);
     }
 
+    public Optional<Product> getProductById(UUID id) {
+        return Optional.ofNullable(products.get(id));
+    }
 
     public Set<Searchable> getAllSearchable() {
         Set<Searchable> all = new HashSet<>();
