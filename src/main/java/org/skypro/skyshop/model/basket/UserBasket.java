@@ -2,9 +2,9 @@ package org.skypro.skyshop.model.basket;
 
 import java.util.List;
 
-public final record UserBasket(List<BasketItem> items) {
+public record UserBasket(List<BasketItem> items) {
     public UserBasket {
-        items = List.copyOf(items); // защита от внешнего изменения
+        items = List.copyOf(items);
     }
 
     public int total() {
